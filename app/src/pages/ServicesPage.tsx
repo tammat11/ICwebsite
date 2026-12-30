@@ -1,7 +1,7 @@
 import { Clock, ShieldCheck, Zap, Sparkles, Droplets, Mountain, Flower2, Bug, Settings, Snowflake, Coffee, Waves } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
-import SeoHead from '../components/SeoHead';
+import SeoHead, { KAZAKHSTAN_AREA_SERVED } from '../components/SeoHead';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { buildBreadcrumbSchema, SITE_URL } from '../utils/seo';
 
@@ -129,7 +129,7 @@ const ServicesPage = ({ onCalcOpen }: { onCalcOpen?: () => void }) => {
                         provider: {
                             '@id': `${SITE_URL}#organization`,
                         },
-                        areaServed: 'KZ',
+                        areaServed: KAZAKHSTAN_AREA_SERVED,
                     },
                     breadcrumbSchema,
                     serviceCatalogSchema,
@@ -147,13 +147,13 @@ const ServicesPage = ({ onCalcOpen }: { onCalcOpen?: () => void }) => {
                         <span className="text-brand-green font-bold tracking-[0.4em] uppercase text-sm block mb-4">
                             Наша Экспертиза
                         </span>
-                        <h1 className="page-title text-[12vw] leading-[0.8] font-bold tracking-tighter uppercase text-black mix-blend-multiply opacity-[0.03] select-none pointer-events-none absolute top-0 left-0 -z-10 blur-sm">
+                        <span aria-hidden="true" className="page-title text-[12vw] leading-[0.8] font-bold tracking-tighter uppercase text-black mix-blend-multiply opacity-[0.03] select-none pointer-events-none absolute top-0 left-0 -z-10 blur-sm">
                             Services
-                        </h1>
-                        <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold uppercase leading-none mb-8 relative z-10 text-brand-dark">
+                        </span>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold uppercase leading-none mb-8 relative z-10 text-brand-dark">
                             Услуги <br />
                             <span className="text-brand-green">Для Бизнеса</span>
-                        </h2>
+                        </h1>
                     </div>
 
                     {/* Services Grid */}
@@ -190,7 +190,7 @@ const ServicesPage = ({ onCalcOpen }: { onCalcOpen?: () => void }) => {
                                 Для коммерческих объектов чаще всего требуются клининг офисов, ежедневная поддерживающая уборка, генеральная уборка и послестроительная уборка. Эти услуги формируют основу стабильной эксплуатации объекта и напрямую влияют на впечатление клиентов и сотрудников.
                             </p>
                             <p className="text-base leading-relaxed text-brand-dark/60">
-                                Дополнительно бизнесу нужны специализированные работы: мойка витражей, химчистка, инженерное обслуживание, сезонная уборка снега и сервисные команды под конкретный формат объекта. Поэтому страница услуг помогает Google понимать, что IC Group — это не одна услуга, а полноценная клининговая компания.
+                                Дополнительно бизнесу нужны специализированные работы: мойка витражей, химчистка, инженерное обслуживание, сезонная уборка снега и сервисные команды под конкретный формат объекта. Единый подрядчик закрывает все задачи по эксплуатации объекта — от ежедневного клининга до высотных и инженерных работ.
                             </p>
                         </div>
                         <div className="mt-8 grid gap-3 md:grid-cols-3">

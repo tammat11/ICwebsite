@@ -6,7 +6,7 @@
   <link rel="icon" type="image/png" href="/ic-favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="IC Group — клининговая компания в Казахстане для офисов, торговых объектов и бизнеса. Профессиональный клининг, генеральная и послестроительная уборка." />
+    content="IC Group — клининговая компания для бизнеса в Казахстане. Профессиональный клининг офисов, бизнес-центров, ТРЦ, генеральная и послестроительная уборка, мойка витражей и химчистка." />
   <meta name="keywords"
     content="клининговая компания, клининг казахстан, клининг алматы, клининг астана, профессиональная уборка, клининг для бизнеса, генеральная уборка, послестроительная уборка" />
   <meta name="robots" content="index,follow" />
@@ -21,16 +21,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.ic-group.kz/" />
   <meta property="og:site_name" content="IC Group" />
   <meta property="og:locale" content="ru_KZ" />
-  <meta property="og:title" content="IC Group — Клининговая компания в Казахстане" />
-  <meta property="og:description" content="Профессиональный клининг для бизнеса: офисы, торговые объекты, витражи, химчистка и послестроительная уборка. Работаем в Алматы и Астане." />
+  <meta property="og:title" content="Клининговая компания в Казахстане | IC Group" />
+  <meta property="og:description" content="Профессиональный клининг для бизнеса: офисы, бизнес-центры, ТРЦ, банки, витражи, химчистка и послестроительная уборка по всему Казахстану." />
   <meta property="og:image" content="https://www.ic-group.kz/logo_IC_group.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -38,12 +36,12 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://www.ic-group.kz/" />
-  <meta name="twitter:title" content="IC Group — Клининговая компания в Казахстане" />
-  <meta name="twitter:description" content="Профессиональный клининг для бизнеса в Казахстане: офисы, ТРЦ, послестроительная уборка." />
+  <meta name="twitter:title" content="Клининговая компания в Казахстане | IC Group" />
+  <meta name="twitter:description" content="Профессиональный клининг для бизнеса в Казахстане: офисы, ТРЦ, БЦ, генеральная и послестроительная уборка." />
   <meta name="twitter:image" content="https://www.ic-group.kz/logo_IC_group.png" />
 
   <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
+  <script id="seo-structured-data" type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
@@ -51,11 +49,29 @@
           "@type": "Organization",
           "@id": "https://www.ic-group.kz#organization",
           "name": "IC Group",
+          "alternateName": "Ай Си Групп",
           "url": "https://www.ic-group.kz",
           "logo": "https://www.ic-group.kz/logo_IC_group.png",
+          "foundingDate": "2007",
           "email": "sales@ic-group.kz",
           "telephone": "+7 777 008 73 60",
-          "areaServed": "KZ",
+          "areaServed": [
+            { "@type": "Country", "name": "Казахстан" },
+            { "@type": "City", "name": "Алматы" },
+            { "@type": "City", "name": "Астана" },
+            { "@type": "City", "name": "Шымкент" },
+            { "@type": "City", "name": "Караганда" },
+            { "@type": "City", "name": "Атырау" },
+            { "@type": "City", "name": "Актау" },
+            { "@type": "City", "name": "Актобе" },
+            { "@type": "City", "name": "Павлодар" },
+            { "@type": "City", "name": "Костанай" },
+            { "@type": "City", "name": "Усть-Каменогорск" },
+            { "@type": "City", "name": "Семей" },
+            { "@type": "City", "name": "Кызылорда" },
+            { "@type": "City", "name": "Петропавловск" },
+            { "@type": "City", "name": "Кокшетау" }
+          ],
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Ауэзовский район, 8-й микрорайон, 55а",
@@ -67,7 +83,16 @@
             {
               "@type": "ContactPoint",
               "telephone": "+7 777 008 73 60",
+              "email": "sales@ic-group.kz",
               "contactType": "sales",
+              "areaServed": "KZ",
+              "availableLanguage": ["ru", "kk"]
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+7 707 808 30 03",
+              "email": "tenders@ic-group.kz",
+              "contactType": "customer support",
               "areaServed": "KZ",
               "availableLanguage": ["ru", "kk"]
             },
@@ -80,7 +105,9 @@
             }
           ],
           "sameAs": [
-            "https://www.instagram.com/icgroup.kz/?__pwa=1"
+            "https://www.instagram.com/icgroup.kz/",
+            "https://2gis.kz/almaty/geo/9430047374969547",
+            "https://youtu.be/wISIZOjlx5Y"
           ]
         },
         {
@@ -94,8 +121,8 @@
           "@type": "WebPage",
           "@id": "https://www.ic-group.kz/#webpage",
           "url": "https://www.ic-group.kz/",
-          "name": "IC Group — Клининговая компания в Казахстане | Профессиональный клининг",
-          "description": "IC Group — клининговая компания в Казахстане для офисов, торговых объектов и бизнеса. Профессиональный клининг, генеральная и послестроительная уборка.",
+          "name": "Клининговая компания в Казахстане | IC Group",
+          "description": "IC Group — клининговая компания для бизнеса в Казахстане. Профессиональный клининг офисов, генеральная и послестроительная уборка, мойка витражей и химчистка.",
           "inLanguage": "ru-KZ",
           "isPartOf": {
             "@id": "https://www.ic-group.kz#website"
@@ -112,7 +139,7 @@
     }
   </script>
 
-  <title>IC Group — Клининговая компания в Казахстане | Профессиональный клининг</title>
+  <title>Клининговая компания в Казахстане | IC Group</title>
 </head>
 
 <body>

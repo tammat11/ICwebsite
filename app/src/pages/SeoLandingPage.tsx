@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
-import SeoHead from '../components/SeoHead';
+import SeoHead, { KAZAKHSTAN_AREA_SERVED } from '../components/SeoHead';
 import Breadcrumbs from '../components/Breadcrumbs';
 import type { SeoLanding } from '../data/seoLandings';
 import { buildBreadcrumbSchema, SITE_URL } from '../utils/seo';
@@ -25,14 +25,22 @@ const SeoLandingPage = ({ landing, onCalcOpen }: SeoLandingPageProps) => {
     })),
   };
 
+  const areaServed = landing.path.includes('almaty')
+    ? [{ '@type': 'City', name: 'Алматы' }, { '@type': 'Country', name: 'Казахстан' }]
+    : landing.path.includes('astana')
+      ? [{ '@type': 'City', name: 'Астана' }, { '@type': 'Country', name: 'Казахстан' }]
+      : KAZAKHSTAN_AREA_SERVED;
+
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'CleaningService',
     '@id': `${SITE_URL}${landing.path}#service`,
     name: landing.title,
     description: landing.metaDescription,
-    areaServed: 'KZ',
+    areaServed,
     url: `${SITE_URL}${landing.path}`,
+    telephone: '+7 777 008 73 60',
+    email: 'sales@ic-group.kz',
     provider: {
       '@id': `${SITE_URL}#organization`,
     },
@@ -104,7 +112,7 @@ const SeoLandingPage = ({ landing, onCalcOpen }: SeoLandingPageProps) => {
           <section className="mt-16 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="rounded-[32px] bg-white border border-black/6 p-8 md:p-10 shadow-[0_18px_50px_rgba(26,29,30,0.05)]">
               <h2 className="text-3xl md:text-4xl font-bold uppercase tracking-tight text-brand-dark">
-                Почему эта страница важна для клиента и для Google
+                Как IC Group выстраивает сервис на объекте
               </h2>
               <div className="mt-6 space-y-5">
                 {landing.paragraphs.map((paragraph) => (

@@ -29,7 +29,7 @@ import Footer from './components/Footer';
 import ContactSection from './components/ContactSection';
 import AICalculator from './components/AICalculator';
 import ScrollProgress from './components/ScrollProgress';
-import SeoHead from './components/SeoHead';
+import SeoHead, { KAZAKHSTAN_AREA_SERVED } from './components/SeoHead';
 import { getSeoLanding } from './data/seoLandings';
 import { buildBreadcrumbSchema, SITE_URL } from './utils/seo';
 
@@ -234,7 +234,14 @@ function Home({ onCalcOpen }: { onCalcOpen: () => void }) {
       'Мойка витражей',
       'Химчистка',
     ],
-    areaServed: ['Алматы', 'Астана', 'Казахстан'],
+    areaServed: KAZAKHSTAN_AREA_SERVED,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Ауэзовский район, 8-й микрорайон, 55а',
+      addressLocality: 'Алматы',
+      postalCode: '050006',
+      addressCountry: 'KZ',
+    },
     telephone: '+7 777 008 73 60',
     email: 'sales@ic-group.kz',
     provider: {
@@ -273,7 +280,7 @@ function Home({ onCalcOpen }: { onCalcOpen: () => void }) {
             <div>
               <span className="section-eyebrow mb-5">
                 <span className="h-2 w-2 rounded-full bg-brand-green" />
-                SEO-контент
+                Системный клининг
               </span>
               <h2 className="section-header max-w-3xl">
                 КЛИНИНГОВАЯ КОМПАНИЯ
@@ -303,8 +310,8 @@ function Home({ onCalcOpen }: { onCalcOpen: () => void }) {
                   <p className="mt-2 text-sm leading-relaxed text-brand-dark/60">Удаление строительной пыли, следов ремонта и подготовка объекта к запуску.</p>
                 </div>
                 <div>
-                  <h4 className="text-base font-bold text-brand-dark">Клининговая компания в Алматы и Астане</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-dark/60">Отдельный спрос формируют городские и региональные запросы, поэтому мы будем усиливать локальные посадочные страницы под ключевые города.</p>
+                  <h4 className="text-base font-bold text-brand-dark">Клининговая компания в Алматы, Астане и регионах РК</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-dark/60">Центральный офис IC Group расположен в Алматы, а операционные команды и супервайзеры обслуживают коммерческие объекты в Астане, Шымкенте, Караганде и других городах Казахстана.</p>
                 </div>
               </div>
               <div className="mt-8 grid gap-3">

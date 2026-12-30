@@ -1,5 +1,3 @@
-import objectsCache from '../data/objects_cache.json';
-
 export interface LeadData {
     title: string;
     name?: string;
@@ -163,6 +161,7 @@ const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: numbe
 
 export const getNearestDeal = async (userLat: number, userLng: number) => {
     try {
+        const { default: objectsCache } = await import('../data/objects_cache.json');
         const deals: any[] = [];
 
         objectsCache.forEach((deal: any) => {

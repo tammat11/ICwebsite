@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getAllDealsWithCoords, getDailyReports, getBitrixUsers } from '../utils/bitrix';
+import { loadLeaflet } from '../utils/loadLeaflet';
 import { Layout, Users, FileText, CheckCircle2, TrendingUp, RefreshCw, Calendar, X } from 'lucide-react';
 
 const MIN_OBJECTS_PER_MANAGER = 10;
@@ -558,9 +559,19 @@ const MapComponent = ({ deals, reports, startDate, endDate, statusFilter }: any)
     const mapRef = React.useRef<any>(null);
     const mapInstance = React.useRef<any>(null);
     const markersGroup = React.useRef<any>(null);
+    const [leafletReady, setLeafletReady] = useState(Boolean(typeof window !== 'undefined' && (window as any).L));
 
     useEffect(() => {
-        if (!mapRef.current || !window.L) return;
+        if (leafletReady) return;
+        let active = true;
+        loadLeaflet().then((L) => {
+            if (active && L) setLeafletReady(true);
+        }).catch((err) => console.error('Failed to load Leaflet:', err));
+        return () => { active = false; };
+    }, [leafletReady]);
+
+    useEffect(() => {
+        if (!leafletReady || !mapRef.current || !window.L) return;
 
         const L = window.L;
 
@@ -691,7 +702,7 @@ const MapComponent = ({ deals, reports, startDate, endDate, statusFilter }: any)
         return () => {
             // Optional: cleanup
         };
-    }, [deals, reports, startDate, endDate, statusFilter]);
+    }, [deals, reports, startDate, endDate, statusFilter, leafletReady]);
 
     return <div ref={mapRef} style={{ width: '100%', height: '100%', zIndex: 10 }} />;
 };

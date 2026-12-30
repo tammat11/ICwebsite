@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { loadLeaflet } from '../utils/loadLeaflet';
 
 type PstLocation = {
   id: string;
@@ -553,9 +554,19 @@ const PstMiniMap = ({
   const mapRef = useRef<HTMLDivElement | null>(null);
   const mapInstance = useRef<any>(null);
   const markersGroup = useRef<any>(null);
+  const [leafletReady, setLeafletReady] = useState(Boolean(typeof window !== 'undefined' && (window as any).L));
 
   useEffect(() => {
-    if (!mapRef.current || !window.L) return;
+    if (leafletReady) return;
+    let active = true;
+    loadLeaflet().then((L) => {
+      if (active && L) setLeafletReady(true);
+    }).catch((err) => console.error('Failed to load Leaflet:', err));
+    return () => { active = false; };
+  }, [leafletReady]);
+
+  useEffect(() => {
+    if (!leafletReady || !mapRef.current || !window.L) return;
 
     const L = window.L;
 
@@ -636,7 +647,7 @@ const PstMiniMap = ({
     } else {
       mapInstance.current.setView([coords.lat, coords.lng], 17);
     }
-  }, [coords, locations, onSelectLocation, selectedLocationId]);
+  }, [coords, locations, onSelectLocation, selectedLocationId, leafletReady]);
 
   return (
     <div className="mt-5 overflow-hidden rounded-[28px] border border-black/6 bg-white shadow-[0_18px_50px_rgba(15,23,42,0.08)]">

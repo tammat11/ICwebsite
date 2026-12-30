@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
 import { DEFAULT_SEO_IMAGE, SITE_URL, toAbsoluteUrl } from '../utils/seo';
 
-type SeoHeadProps = {
+export type SeoHeadProps = {
   title: string;
   description: string;
   path?: string;
@@ -10,6 +10,154 @@ type SeoHeadProps = {
   image?: string;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 };
+
+export type ResolvedSeoData = {
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  keywords?: string;
+  robots: string;
+  image: string;
+  structuredData: Array<Record<string, unknown>>;
+};
+
+export type SeoCollector = {
+  data?: ResolvedSeoData;
+};
+
+export const SeoContext = createContext<SeoCollector | null>(null);
+
+export const KAZAKHSTAN_AREA_SERVED = [
+  { '@type': 'Country', name: 'Казахстан' },
+  { '@type': 'City', name: 'Алматы' },
+  { '@type': 'City', name: 'Астана' },
+  { '@type': 'City', name: 'Шымкент' },
+  { '@type': 'City', name: 'Караганда' },
+  { '@type': 'City', name: 'Атырау' },
+  { '@type': 'City', name: 'Актау' },
+  { '@type': 'City', name: 'Актобе' },
+  { '@type': 'City', name: 'Павлодар' },
+  { '@type': 'City', name: 'Костанай' },
+  { '@type': 'City', name: 'Усть-Каменогорск' },
+  { '@type': 'City', name: 'Семей' },
+  { '@type': 'City', name: 'Кызылорда' },
+  { '@type': 'City', name: 'Петропавловск' },
+  { '@type': 'City', name: 'Кокшетау' },
+];
+
+export const baseOrganizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}#organization`,
+  name: 'IC Group',
+  alternateName: 'Ай Си Групп',
+  description:
+    'Крупнейший сервисный холдинг и B2B клининговая компания в Казахстане: 19 лет на рынке, 5 000 сотрудников, 4 500 000 м² в ежедневном обслуживании.',
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo_IC_group.png`,
+  foundingDate: '2007',
+  email: 'sales@ic-group.kz',
+  telephone: '+7 777 008 73 60',
+  numberOfEmployees: {
+    '@type': 'QuantitativeValue',
+    value: 5000,
+  },
+  areaServed: KAZAKHSTAN_AREA_SERVED,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Ауэзовский район, 8-й микрорайон, 55а',
+    addressLocality: 'Алматы',
+    postalCode: '050006',
+    addressCountry: 'KZ',
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+7 777 008 73 60',
+      email: 'sales@ic-group.kz',
+      contactType: 'sales',
+      areaServed: 'KZ',
+      availableLanguage: ['ru', 'kk'],
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+7 707 808 30 03',
+      email: 'tenders@ic-group.kz',
+      contactType: 'customer support',
+      areaServed: 'KZ',
+      availableLanguage: ['ru', 'kk'],
+    },
+    {
+      '@type': 'ContactPoint',
+      email: 'hr@ic-group.kz',
+      contactType: 'hr',
+      areaServed: 'KZ',
+      availableLanguage: ['ru', 'kk'],
+    },
+  ],
+  sameAs: [
+    'https://www.instagram.com/icgroup.kz/',
+    'https://2gis.kz/almaty/geo/9430047374969547',
+    'https://youtu.be/wISIZOjlx5Y',
+  ],
+};
+
+export const baseWebsiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}#website`,
+  url: SITE_URL,
+  name: 'IC Group',
+  inLanguage: 'ru-KZ',
+};
+
+export function resolveSeoMetadata({
+  title,
+  description,
+  path = '/',
+  keywords,
+  robots = 'index,follow',
+  image = DEFAULT_SEO_IMAGE,
+  schema,
+}: SeoHeadProps): ResolvedSeoData {
+  const canonicalUrl = new URL(path, SITE_URL).toString();
+  const absoluteImage = toAbsoluteUrl(image);
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'ru-KZ',
+    isPartOf: {
+      '@id': `${SITE_URL}#website`,
+    },
+    about: {
+      '@id': `${SITE_URL}#organization`,
+    },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: absoluteImage,
+    },
+  };
+
+  const structuredData = schema
+    ? Array.isArray(schema)
+      ? [baseOrganizationSchema, baseWebsiteSchema, pageSchema, ...schema]
+      : [baseOrganizationSchema, baseWebsiteSchema, pageSchema, schema]
+    : [baseOrganizationSchema, baseWebsiteSchema, pageSchema];
+
+  return {
+    title,
+    description,
+    canonicalUrl,
+    keywords,
+    robots,
+    image: absoluteImage,
+    structuredData,
+  };
+}
 
 function upsertMeta(selector: string, attributes: Record<string, string>) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);
@@ -35,53 +183,6 @@ function upsertLink(selector: string, attributes: Record<string, string>) {
   });
 }
 
-const baseOrganizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${SITE_URL}#organization`,
-  name: 'IC Group',
-  url: SITE_URL,
-  logo: `${SITE_URL}/logo_IC_group.png`,
-  email: 'sales@ic-group.kz',
-  telephone: '+7 777 008 73 60',
-  areaServed: 'KZ',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Ауэзовский район, 8-й микрорайон, 55а',
-    addressLocality: 'Алматы',
-    postalCode: '050006',
-    addressCountry: 'KZ',
-  },
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      telephone: '+7 777 008 73 60',
-      contactType: 'sales',
-      areaServed: 'KZ',
-      availableLanguage: ['ru', 'kk'],
-    },
-    {
-      '@type': 'ContactPoint',
-      email: 'hr@ic-group.kz',
-      contactType: 'hr',
-      areaServed: 'KZ',
-      availableLanguage: ['ru', 'kk'],
-    },
-  ],
-  sameAs: [
-    'https://www.instagram.com/icgroup.kz/?__pwa=1',
-  ],
-};
-
-const baseWebsiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': `${SITE_URL}#website`,
-  url: SITE_URL,
-  name: 'IC Group',
-  inLanguage: 'ru-KZ',
-};
-
 const SeoHead = ({
   title,
   description,
@@ -91,34 +192,28 @@ const SeoHead = ({
   image = DEFAULT_SEO_IMAGE,
   schema,
 }: SeoHeadProps) => {
+  const seoCollector = useContext(SeoContext);
+  const resolved = resolveSeoMetadata({
+    title,
+    description,
+    path,
+    keywords,
+    robots,
+    image,
+    schema,
+  });
+
+  if (seoCollector) {
+    seoCollector.data = resolved;
+  }
+
   useEffect(() => {
-    const canonicalUrl = new URL(path, SITE_URL).toString();
-    const absoluteImage = toAbsoluteUrl(image);
+    const {
+      canonicalUrl,
+      image: absoluteImage,
+      structuredData,
+    } = resolved;
     const schemaNodeId = 'seo-structured-data';
-    const pageSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: title,
-      description,
-      inLanguage: 'ru-KZ',
-      isPartOf: {
-        '@id': `${SITE_URL}#website`,
-      },
-      about: {
-        '@id': `${SITE_URL}#organization`,
-      },
-      primaryImageOfPage: {
-        '@type': 'ImageObject',
-        url: absoluteImage,
-      },
-    };
-    const structuredData = schema
-      ? Array.isArray(schema)
-        ? [baseOrganizationSchema, baseWebsiteSchema, pageSchema, ...schema]
-        : [baseOrganizationSchema, baseWebsiteSchema, pageSchema, schema]
-      : [baseOrganizationSchema, baseWebsiteSchema, pageSchema];
 
     document.title = title;
 

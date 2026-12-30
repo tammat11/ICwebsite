@@ -43,7 +43,7 @@ const StatsGrid = () => {
                                 <div className="relative z-10 flex flex-col items-center space-y-4 w-full">
                                     <div className="relative flex items-center justify-center py-1 w-full">
                                         <div className="flex items-baseline justify-center gap-1 relative z-10">
-                                            <span className="stat-number font-bold tracking-tighter leading-none text-3xl md:text-5xl text-brand-green">{Number(stat.value).toLocaleString()}</span>
+                                            <span className="stat-number font-bold tracking-tighter leading-none text-3xl md:text-5xl text-brand-green">{Number(stat.value).toLocaleString('ru-RU')}</span>
                                             <span className="font-bold leading-none text-2xl md:text-3xl text-brand-green">{stat.suffix}</span>
                                         </div>
                                     </div>

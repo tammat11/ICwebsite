@@ -4,6 +4,46 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /reports/
 Disallow: /api/
+Disallow: /tenders
+Disallow: /tenders/
+Disallow: /pst-dashboard
+Disallow: /interview
+Disallow: /training/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /reports/
+Disallow: /tenders
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /reports/
+Disallow: /tenders
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /reports/
+Disallow: /tenders
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /reports/
+Disallow: /tenders
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /reports/
+Disallow: /tenders
 
 Sitemap: https://www.ic-group.kz/sitemap.xml
 Host: https://www.ic-group.kz

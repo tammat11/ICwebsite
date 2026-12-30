@@ -155,11 +155,152 @@
                     "value": "noindex, nofollow, noarchive"
                 }
             ]
+        },
+        {
+            "source": "/tenders",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow, noarchive"
+                }
+            ]
+        },
+        {
+            "source": "/tenders/(.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow, noarchive"
+                }
+            ]
+        },
+        {
+            "source": "/pst-dashboard",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow, noarchive"
+                }
+            ]
+        },
+        {
+            "source": "/interview",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow, noarchive"
+                }
+            ]
+        },
+        {
+            "source": "/training/(.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow, noarchive"
+                }
+            ]
         }
     ],
     "rewrites": [
         {
-            "source": "/:path((?!sitemap\\.xml$)(?!robots\\.txt$)(?!.*\\.[^/]+$).*)",
+            "source": "/services",
+            "destination": "/services/index.html"
+        },
+        {
+            "source": "/services/",
+            "destination": "/services/index.html"
+        },
+        {
+            "source": "/contacts",
+            "destination": "/contacts/index.html"
+        },
+        {
+            "source": "/contacts/",
+            "destination": "/contacts/index.html"
+        },
+        {
+            "source": "/careers",
+            "destination": "/careers/index.html"
+        },
+        {
+            "source": "/careers/",
+            "destination": "/careers/index.html"
+        },
+        {
+            "source": "/news",
+            "destination": "/news/index.html"
+        },
+        {
+            "source": "/news/",
+            "destination": "/news/index.html"
+        },
+        {
+            "source": "/kliningovaya-kompaniya-almaty",
+            "destination": "/kliningovaya-kompaniya-almaty/index.html"
+        },
+        {
+            "source": "/kliningovaya-kompaniya-almaty/",
+            "destination": "/kliningovaya-kompaniya-almaty/index.html"
+        },
+        {
+            "source": "/kliningovaya-kompaniya-astana",
+            "destination": "/kliningovaya-kompaniya-astana/index.html"
+        },
+        {
+            "source": "/kliningovaya-kompaniya-astana/",
+            "destination": "/kliningovaya-kompaniya-astana/index.html"
+        },
+        {
+            "source": "/klining-ofisov",
+            "destination": "/klining-ofisov/index.html"
+        },
+        {
+            "source": "/klining-ofisov/",
+            "destination": "/klining-ofisov/index.html"
+        },
+        {
+            "source": "/generalnaya-uborka",
+            "destination": "/generalnaya-uborka/index.html"
+        },
+        {
+            "source": "/generalnaya-uborka/",
+            "destination": "/generalnaya-uborka/index.html"
+        },
+        {
+            "source": "/poslestroitelnaya-uborka",
+            "destination": "/poslestroitelnaya-uborka/index.html"
+        },
+        {
+            "source": "/poslestroitelnaya-uborka/",
+            "destination": "/poslestroitelnaya-uborka/index.html"
+        },
+        {
+            "source": "/moyka-vitrazhey",
+            "destination": "/moyka-vitrazhey/index.html"
+        },
+        {
+            "source": "/moyka-vitrazhey/",
+            "destination": "/moyka-vitrazhey/index.html"
+        },
+        {
+            "source": "/klining-ofisov-almaty",
+            "destination": "/klining-ofisov-almaty/index.html"
+        },
+        {
+            "source": "/klining-ofisov-almaty/",
+            "destination": "/klining-ofisov-almaty/index.html"
+        },
+        {
+            "source": "/klining-ofisov-astana",
+            "destination": "/klining-ofisov-astana/index.html"
+        },
+        {
+            "source": "/klining-ofisov-astana/",
+            "destination": "/klining-ofisov-astana/index.html"
+        },
+        {
+            "source": "/:path((?!sitemap\\.xml$)(?!robots\\.txt$)(?!llms\\.txt$)(?!.*\\.[^/]+$).*)",
             "destination": "/index.html"
         }
     ]
