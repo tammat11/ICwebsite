@@ -62,7 +62,7 @@ const Navbar = ({ alwaysVisible = false, onCalcOpen }: NavbarProps) => {
                             className={`flex items-center gap-1 md:gap-2 shrink-0 transition-all duration-500 transform
                             ${logoVisible ? 'opacity-100 scale-100 translate-x-0' : 'opacity-0 scale-95 -translate-x-4 pointer-events-none'}`}
                         >
-                            <img src="/logo_IC_group.png" alt="IC GROUP" className="h-5 md:h-8 w-auto object-contain filter saturate-[1.1]" />
+                            <img src="/logo_IC_group.webp" alt="IC GROUP" decoding="async" className="h-5 md:h-8 w-auto object-contain filter saturate-[1.1]" />
                         </Link>
                     </div>
 

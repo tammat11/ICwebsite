@@ -25,10 +25,11 @@ const Footer = ({ onCalcOpen }: FooterProps) => {
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 md:w-12 md:h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center">
                                 <img
-                                    src="/logo_IC_group.png"
+                                    src="/logo_IC_group.webp"
                                     alt="IC GROUP — крупнейшая клининговая компания в Казахстане"
                                     className="h-6 md:h-7 w-auto object-contain"
                                     loading="lazy"
+                                    decoding="async"
                                 />
                             </div>
                             <span className="text-xl md:text-3xl font-bold tracking-tighter">IC GROUP</span>
@@ -38,7 +39,7 @@ const Footer = ({ onCalcOpen }: FooterProps) => {
                         </p>
                         <div className="flex flex-wrap gap-4">
                             {[
-                                { Icon: Instagram, href: "https://www.instagram.com/icgroup.kz/?__pwa=1", label: "Instagram" },
+                                { Icon: Instagram, href: "https://www.instagram.com/icgroup.kz/", label: "Instagram" },
                                 { Icon: Linkedin, href: "#", label: "LinkedIn" },
                                 { Icon: Facebook, href: "#", label: "Facebook" }
                             ].map((social, i) => (

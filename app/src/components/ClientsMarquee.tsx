@@ -139,7 +139,7 @@ const ClientsMarquee = () => {
                                             src={client.logoSrc}
                                             alt={client.logoAlt}
                                             className={`relative z-10 h-auto w-auto max-w-[68px] object-contain md:max-w-[82px] ${client.logoClassName ?? 'max-h-12 md:max-h-14'}`}
-                                            loading="eager"
+                                            loading="lazy"
                                             decoding="async"
                                             draggable={false}
                                         />

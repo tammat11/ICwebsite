@@ -11,6 +11,30 @@ type SeoLandingPageProps = {
   onCalcOpen?: () => void;
 };
 
+const B2B_SECTORS = [
+  'Офисы и штаб-квартиры',
+  'Бизнес-центры (класса A и B)',
+  'Торгово-развлекательные центры (ТРЦ)',
+  'Банки и филиальные сети',
+  'Ритейл и магазины',
+  'Склады и e-com логистика',
+  'Промышленные и производственные площадки',
+  'Медицинские центры и клиники',
+  'Фитнес-клубы и спортивные объекты',
+  'Общепит и HoReCa',
+  'Школы, университеты и учебные кампусы',
+  'Административные и государственные объекты',
+];
+
+const B2B_GUARANTEES = [
+  { label: 'Бесплатный аудит за 24 часа', detail: 'Выезд специалиста на объект, оценка метража, покрытий и расчёт прозрачной сметы.' },
+  { label: 'Договор с НДС и ЭСФ', detail: 'Официальная работа с юрлицами, полный пакет закрывающих документов и участие в тендерах.' },
+  { label: 'Закреплённый супервайзер и SLA', detail: 'Ежедневный контроль качества по чек-листам и понятная отчётность для заказчика.' },
+  { label: 'Гарантированная подмена персонала', detail: 'Штат 5 000 сотрудников в холдинге исключает срывы выходов при отпусках и больничных.' },
+  { label: 'Запуск объекта от 3 дней', detail: 'Собственный парк из 500+ единиц спецтехники, сертифицированная химия и региональные бригады по РК.' },
+  { label: '19 лет на рынке Казахстана', detail: '4 500 000 м² в ежедневном обслуживании, 500+ корпоративных клиентов и 27% доли рынка B2B.' },
+];
+
 const SeoLandingPage = ({ landing, onCalcOpen }: SeoLandingPageProps) => {
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -137,6 +161,43 @@ const SeoLandingPage = ({ landing, onCalcOpen }: SeoLandingPageProps) => {
                     <span>{item.label}</span>
                     <ArrowUpRight size={16} />
                   </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="mt-16 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="rounded-[32px] bg-white border border-black/6 p-8 md:p-10 shadow-[0_18px_50px_rgba(26,29,30,0.05)]">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.24em] text-brand-green">Сегменты B2B</div>
+              <h2 className="mt-3 text-2xl md:text-3xl font-bold uppercase tracking-tight text-brand-dark">
+                С какими объектами работает IC Group
+              </h2>
+              <p className="mt-4 text-sm md:text-base leading-relaxed text-brand-dark/65">
+                Головной офис расположен в Алматы (8-й микрорайон, 55а), а операционные команды обслуживают корпоративные объекты по всему Казахстану:
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                {B2B_SECTORS.map((sector) => (
+                  <span
+                    key={sector}
+                    className="rounded-full border border-black/8 bg-[#f6f7f3] px-4 py-2 text-xs md:text-sm font-medium text-brand-dark"
+                  >
+                    {sector}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-[32px] bg-white border border-black/6 p-8 md:p-10 shadow-[0_18px_50px_rgba(26,29,30,0.05)]">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.24em] text-brand-green">Стандарты и гарантии</div>
+              <h2 className="mt-3 text-2xl md:text-3xl font-bold uppercase tracking-tight text-brand-dark">
+                Условия работы по B2B-договору
+              </h2>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {B2B_GUARANTEES.map((item) => (
+                  <div key={item.label} className="rounded-[20px] bg-[#f6f7f3] p-4">
+                    <h3 className="text-sm font-bold text-brand-dark">{item.label}</h3>
+                    <p className="mt-1.5 text-xs md:text-sm leading-relaxed text-brand-dark/65">{item.detail}</p>
+                  </div>
                 ))}
               </div>
             </div>

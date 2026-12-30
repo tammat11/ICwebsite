@@ -92,7 +92,7 @@ const Hero = ({ onCalcOpen }: { onCalcOpen?: () => void }) => {
 
             <div className="max-w-7xl mx-auto text-center relative z-10 w-full flex flex-col items-center">
                 <div className="hero-fade-in mb-8 p-4 transition-transform duration-700 hover:scale-105">
-                    <img src="/logo_IC_group.png" alt="IC GROUP" className="w-[110px] md:w-[150px] h-auto object-contain opacity-90 overflow-visible filter saturate-[1.1]" />
+                    <img src="/logo_IC_group.webp" alt="IC GROUP" fetchPriority="high" decoding="async" className="w-[110px] md:w-[150px] h-auto object-contain opacity-90 overflow-visible filter saturate-[1.1]" />
                 </div>
 
                 <h1 className="flex flex-col items-center mb-6 select-none font-bold tracking-tighter uppercase whitespace-normal lg:whitespace-nowrap leading-[0.8] relative z-20">
@@ -112,8 +112,10 @@ const Hero = ({ onCalcOpen }: { onCalcOpen?: () => void }) => {
                             </svg>
                         </div>
                         <img
-                            src="/rag.png"
+                            src="/rag.webp"
                             alt="Клининг"
+                            fetchPriority="high"
+                            decoding="async"
                             className="cleaning-hand absolute top-0 right-[-20%] w-40 md:w-64 h-auto pointer-events-none z-[60]"
                         />
                     </span>

@@ -14,25 +14,25 @@ const ServicesSection = () => {
             id: "01",
             title: "БАЗОВАЯ УБОРКА",
             description: "Ежедневное поддержание чистоты помещений для комфортной рабочей среды.",
-            image: "/services/base.png"
+            image: "/services/base.webp"
         },
         {
             id: "02",
             title: "ПОДДЕРЖИВАЮЩАЯ УБОРКА",
             description: "Регулярная уборка в течение дня для поддержания идеального порядка.",
-            image: "/services/support.png"
+            image: "/services/support.webp"
         },
         {
             id: "03",
             title: "ГЕНЕРАЛЬНАЯ УБОРКА",
             description: "Глубокая очистка всех зон помещения с максимальной детализацией.",
-            image: "/services/general.png"
+            image: "/services/general.webp"
         },
         {
             id: "04",
             title: "ПОСЛЕСТРОИТЕЛЬНАЯ УБОРКА",
             description: "Профессиональное удаление строительной пыли, мусора и следов ремонта.",
-            image: "/services/after_construction.png"
+            image: "/services/after_construction.webp"
         },
     ];
 
@@ -41,49 +41,49 @@ const ServicesSection = () => {
             id: "05",
             title: "МОЙКА ВИТРАЖЕЙ И СВЕТИЛЬНИКОВ",
             description: "Безопасная очистка стеклянных поверхностей и осветительных приборов на любой высоте.",
-            image: "/services/Мойка витражей.png"
+            image: "/services/Мойка витражей.webp"
         },
         {
             id: "06",
             title: "ВЫСОТНЫЕ РАБОТЫ",
             description: "Специализированные услуги на высоте с применением промышленного альпинизма.",
-            image: "/services/Высотные работы.png"
+            image: "/services/Высотные работы.webp"
         },
         {
             id: "07",
             title: "ФЛОРИСТЫ И САДОВНИКИ",
             description: "Профессиональный уход за зелёными насаждениями внутри и вокруг здания.",
-            image: "/services/Флористы.png"
+            image: "/services/Флористы.webp"
         },
         {
             id: "08",
             title: "ОБРАБОТКА ОТ НАСЕКОМЫХ И ГРЫЗУНОВ",
             description: "Эффективная дезинсекция и дератизация с гарантированным результатом.",
-            image: "/services/обработка от насекомых.png"
+            image: "/services/обработка от насекомых.webp"
         },
         {
             id: "09",
             title: "ИНЖЕНЕРНЫЕ УСЛУГИ",
             description: "Техническое обслуживание инженерных систем для бесперебойной работы объекта.",
-            image: "/services/инжерерные услуги.png"
+            image: "/services/инжерерные услуги.webp"
         },
         {
             id: "10",
             title: "УБОРКА СНЕГА",
             description: "Оперативная очистка территории от снега и наледи в зимний период.",
-            image: "/services/уборка снега.png"
+            image: "/services/уборка снега.webp"
         },
         {
             id: "11",
             title: "КОФЕЛЕДИ",
             description: "Обслуживание кофейных точек и поддержание чистоты барной зоны.",
-            image: "/services/кофеледи.png"
+            image: "/services/кофеледи.webp"
         },
         {
             id: "12",
             title: "ХИМЧИСТКА",
             description: "Бережная чистка мебели, ковров и текстиля профессиональными средствами.",
-            image: "/services/химчистка.png"
+            image: "/services/химчистка.webp"
         }
     ];
 
@@ -127,6 +127,7 @@ const ServicesSection = () => {
                                     alt={`${service.title} — профессиональные клининговые услуги IC Group в Казахстане`}
                                     className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${i % 2 === 0 ? 'animate-bob-soft' : 'animate-bob-soft-alt'}`}
                                     loading="lazy"
+                                    decoding="async"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-40" />
                                 <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded-full bg-white/90 text-[7px] md:text-[8px] font-bold tracking-[0.1em] uppercase text-brand-dark">
@@ -170,6 +171,7 @@ const ServicesSection = () => {
                                     alt={`${service.title} — специализированный клининг для бизнеса`}
                                     className={`service-img w-full h-full object-cover opacity-100 transition-all duration-500 group-hover:scale-110 ${i % 2 === 0 ? 'animate-bob-soft' : 'animate-bob-soft-alt'}`}
                                     loading="lazy"
+                                    decoding="async"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 

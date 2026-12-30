@@ -9,8 +9,10 @@ const ContactSection = ({ onCalcOpen }: { onCalcOpen?: () => void }) => {
             <div className="relative z-10 max-w-7xl mx-auto px-6">
                 <div className="relative inline-flex flex-col items-center w-full max-w-4xl mx-auto mb-12 mt-8 reveal-on-scroll" style={{ animationDelay: '0s' }}>
                     <img 
-                        src="/decor/decor1.png" 
+                        src="/decor/decor1.webp" 
                         alt="Дрон доставки" 
+                        loading="lazy"
+                        decoding="async"
                         className="drone-anim absolute -top-8 right-0 md:-top-16 md:-right-16 w-32 md:w-[280px] h-auto object-contain drop-shadow-2xl pointer-events-none z-20 animate-bob-soft" 
                     />
                     <h2 className="section-header text-brand-dark overflow-visible flex flex-col items-center relative z-10 w-full text-center">
